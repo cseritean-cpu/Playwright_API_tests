@@ -26,7 +26,7 @@ test('Create article', async ({page, request}) => {
     expect(loginResponse.status()).toEqual(200);
     const responseLoginJSON = await loginResponse.json()
     const token = responseLoginJSON.user.token
-    console.log("Token: " + token)
+    
 
     const deleteResponse = await request.delete(`https://conduit-api.bondaracademy.com/api/articles/${slugID}`, {
         headers: {
@@ -56,7 +56,6 @@ test('Delete article', async ({ page, request }) => {
     expect(loginResponse.status()).toEqual(200);
     const responseLoginJSON = await loginResponse.json()
     const token = responseLoginJSON.user.token
-    console.log("Token: " + token)
 
     const newArticleResponse = await request.post('https://conduit-api.bondaracademy.com/api/articles', {
         data: {

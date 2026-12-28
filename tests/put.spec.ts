@@ -1,13 +1,19 @@
 import { test, expect } from '@playwright/test'
 
+test.beforeAll('run before all', async({}) => {
+ console.log('This is executed before all tests')
+})
+
+test.afterAll('run after all', async({}) => {
+  console.log('This is executed after all tests')
+})
+
 test("Modify article", async ({ request }) => {
     const tokenResponse = await request.post("https://conduit-api.bondaracademy.com/api/users/login", {
         data: { "user": { "email": "cseritean@gmail.com", "password": "DUmmy387" } }
     })
     const tokenResponseJSON = await tokenResponse.json()
-    console.log(tokenResponseJSON)
     const authToken = 'Token ' + tokenResponseJSON.user.token
-    console.log(authToken)
 
     const newArticleResponse = await request.post('https://conduit-api.bondaracademy.com/api/articles/', {
         data: {
@@ -26,7 +32,6 @@ test("Modify article", async ({ request }) => {
         }
     })
     const newArticleResponseJSON = await newArticleResponse.json()
-    console.log(newArticleResponseJSON)
     expect(newArticleResponse.status()).toEqual(201)
     expect(newArticleResponseJSON.article.title).toEqual('Test_Title_Put')
 

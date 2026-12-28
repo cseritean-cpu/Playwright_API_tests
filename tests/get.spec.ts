@@ -8,8 +8,7 @@ test ("Get request Tags", async ({ request }) => {
     expect(tagsResponse.status()).toEqual(200)
     expect(tagsResponseJSON.tags[0]).toEqual('Test')
     expect(tagsResponseJSON.tags.length).toBeLessThanOrEqual(10)
-    console.log(tagsResponseJSON)
-
+  
 })
 
 test ("Get request Articles", async ({ request }) => {
