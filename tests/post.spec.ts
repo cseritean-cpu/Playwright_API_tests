@@ -46,6 +46,6 @@ test("Create and delete article", async ({ request }) => {
             Authorization: authToken
         }
     })
-
+    expect(deleteArticleResponse.status()).toEqual(204)
 
 })
