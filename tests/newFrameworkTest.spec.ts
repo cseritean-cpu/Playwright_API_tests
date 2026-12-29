@@ -1,5 +1,6 @@
 import { test } from '../utils/fixtures';
 import { expect } from "@playwright/test"
+import { APILogger } from '../utils/logger';
 
 let authToken: string
 
@@ -11,6 +12,18 @@ test.beforeAll('Get Token', async ({ api }) => {
     authToken = 'Token ' + tokenResponse.user.token
 })
 
+test('logger', () => {
+    const logger = new APILogger()
+    const logger2 = new APILogger()
+    logger.logRequest('POST', 'https://test.com/api', { Authorization: 'token' }, { foo: 'bar' })
+    logger.logResponse(200, { foo: 'bar' })
+    logger.logRequest('GET', 'https://test.com/api', { Authorization: 'token' }, { foo: 'bar' })
+    logger.logResponse(200, { foo: 'bar' })
+    const logs = logger.getrecentLogs()
+    const logs2 = logger2.getrecentLogs()
+    console.log(logs)
+    console.log(logs2)
+})
 
 test('Get Articles', async ({ api }) => {
 
