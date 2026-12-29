@@ -8,5 +8,5 @@ test('first test', async ({ api }) => {
         .params({limit:10, offset: 0})
         .headers({Authorization: "authToken"})
         .body({ "user": { "email": "cseritean@gmail.com", "password": "DUmmy387" }})
-    
+        
 })
