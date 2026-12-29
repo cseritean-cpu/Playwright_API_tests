@@ -3,7 +3,7 @@ import { APIRequestContext, expect } from "@playwright/test"
 export class RequestHandler {
 
     private request: APIRequestContext
-    private baseUrl: string =''
+    private baseUrl: string = ''
     private defaultBaseURL: string
     private apiPath: string = ''
     private queryParams: object = {}
@@ -42,15 +42,48 @@ export class RequestHandler {
         return this
     }
 
-    async getRequest(statusCode: number){
-        const url = this.getUrl()   
-        const response =await this.request.get(url, {
+    async getRequest(statusCode: number) {
+        const url = this.getUrl()
+        const response = await this.request.get(url, {
             headers: this.apiHeaders
         })
         expect(response.status()).toEqual(statusCode)
         const responseJson = await response.json()
 
         return responseJson
+    }
+
+    async postRequest(statusCode: number) {
+        const url = this.getUrl()
+        const response = await this.request.post(url, {
+            headers: this.apiHeaders,
+            data: this.apiBody
+        })
+        expect(response.status()).toEqual(statusCode)
+        const responseJson = await response.json()
+
+        return responseJson
+    }
+
+    async putRequest(statusCode: number) {
+        const url = this.getUrl()
+        const response = await this.request.put(url, {
+            headers: this.apiHeaders,
+            data: this.apiBody
+        })
+        expect(response.status()).toEqual(statusCode)
+        const responseJson = await response.json()
+
+        return responseJson
+    }
+
+    async deleteRequest(statusCode: number) {
+        const url = this.getUrl()
+        const response = await this.request.delete(url, {
+            headers: this.apiHeaders
+        })
+        expect(response.status()).toEqual(statusCode)
+
     }
 
     private getUrl() {
