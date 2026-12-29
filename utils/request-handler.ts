@@ -1,4 +1,4 @@
-export class Requesthandler {
+export class RequestHandler {
 
     private baseUrl: string = ''
     private apiPath: string = ''

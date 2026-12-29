@@ -1,9 +1,6 @@
-import { test, expect } from '@playwright/test';
-import { Requesthandler } from '../utils/request-handler';
+import { test } from '../utils/fixtures';
 
-test('first test', async ({ }) => {
-
-    const api = new Requesthandler()
+test('first test', async ({ api }) => {
 
     api
         .url("https://conduit-api.bondaracademy.com/api")
@@ -11,5 +8,5 @@ test('first test', async ({ }) => {
         .params({limit:10, offset: 0})
         .headers({Authorization: "authToken"})
         .body({ "user": { "email": "cseritean@gmail.com", "password": "DUmmy387" }})
-
+    
 })
