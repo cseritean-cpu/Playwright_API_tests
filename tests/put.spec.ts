@@ -28,7 +28,6 @@ test("Modify article", async ({ request }) => {
         },
         headers: {
             Authorization: authToken
-
         }
     })
     const newArticleResponseJSON = await newArticleResponse.json()
