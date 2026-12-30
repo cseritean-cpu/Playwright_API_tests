@@ -1,8 +1,10 @@
 import { APIRequestContext, expect } from "@playwright/test"
+import { APILogger } from "./logger"
 
 export class RequestHandler {
 
     private request: APIRequestContext
+    private logger: APILogger
     private baseUrl: string = ''
     private defaultBaseURL: string
     private apiPath: string = ''
@@ -10,9 +12,10 @@ export class RequestHandler {
     private apiHeaders: Record<string, string> = {}
     private apiBody: object = {}
 
-    constructor(request: APIRequestContext, apiBaseUrl: string) {
+    constructor(request: APIRequestContext, apiBaseUrl: string, logger: APILogger) {
         this.request = request
         this.defaultBaseURL = apiBaseUrl
+        this.logger = logger
     }
 
 
@@ -44,46 +47,54 @@ export class RequestHandler {
 
     async getRequest(statusCode: number) {
         const url = this.getUrl()
+        this.logger.logRequest('GET', url, this.apiHeaders)
         const response = await this.request.get(url, {
             headers: this.apiHeaders
         })
-        expect(response.status()).toEqual(statusCode)
+        const actualStatus = response.status()
         const responseJson = await response.json()
-
+        this.logger.logResponse(actualStatus, responseJson)
+        this.statusCodeValidator(actualStatus, statusCode, this.getRequest)
         return responseJson
     }
 
     async postRequest(statusCode: number) {
         const url = this.getUrl()
+        this.logger.logRequest('POST', url, this.apiHeaders, this.apiBody)
         const response = await this.request.post(url, {
             headers: this.apiHeaders,
             data: this.apiBody
         })
-        expect(response.status()).toEqual(statusCode)
+        const actualStatus = response.status()
         const responseJson = await response.json()
-
+        this.logger.logResponse(actualStatus, responseJson)
+        this.statusCodeValidator(actualStatus, statusCode, this.postRequest)
         return responseJson
     }
 
     async putRequest(statusCode: number) {
         const url = this.getUrl()
+        this.logger.logRequest('PUT', url, this.apiHeaders, this.apiBody)
         const response = await this.request.put(url, {
             headers: this.apiHeaders,
             data: this.apiBody
         })
-        expect(response.status()).toEqual(statusCode)
+        const actualStatus = response.status()
         const responseJson = await response.json()
-
+        this.logger.logResponse(actualStatus, responseJson)
+        this.statusCodeValidator(actualStatus, statusCode, this.putRequest)
         return responseJson
     }
 
     async deleteRequest(statusCode: number) {
         const url = this.getUrl()
+        this.logger.logRequest('DELETE', url, this.apiHeaders)
         const response = await this.request.delete(url, {
             headers: this.apiHeaders
         })
-        expect(response.status()).toEqual(statusCode)
-
+        const actualStatus = response.status()
+        this.logger.logResponse(actualStatus)
+        this.statusCodeValidator(actualStatus, statusCode, this.deleteRequest)
     }
 
     private getUrl() {
@@ -92,5 +103,14 @@ export class RequestHandler {
             url.searchParams.append(key, value)
         }
         return url.toString()
+    }
+
+    private statusCodeValidator(actualStatus: number, expectedStatus: number, callingMethod: Function) {
+        if (actualStatus !== expectedStatus) {
+            const logs = this.logger.getrecentLogs()
+            const error = new Error(`Expected status ${expectedStatus} but got ${actualStatus}.\n\nRecentAPI Activity: \n ${logs}`)
+            Error.captureStackTrace(error, callingMethod)
+            throw error
+        }
     }
 }
